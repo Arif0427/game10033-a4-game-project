@@ -8,16 +8,136 @@ public class Link
     Texture2D spritesheet = Graphics.LoadTexture("../../../../assets/graphics/link.png");
     Vector2 position;
     int currentFrame;
-    int baseFrame;
-    int frameCount;
-    int facingDirection;
+    int[] currentAnimation;
+    int characterRow;
+    float speed;
+    float timeElapsedSinceLastFrame;
+
+    // Character inputs
+    KeyboardKey moveLeft;
+    KeyboardKey moveRight;
+    KeyboardKey atkLeft;
+    KeyboardKey atkRight;
+
+    // Frame counts
+    int[] walkLeft = [10, 11, 12, 13, 14, 15];
+    int[] walkRight = [1, 2, 3, 4, 5, 6];
+    int[] attackLeft = [16, 17];
+    int[] attackRight = [7, 8];
+
+    // Size
+    const int width = 128;
+    const int height = 128;
+    const float secondsPerFrame = 0.100f;
+
+    public void Setup(int spritesheetRow, KeyboardKey mL, KeyboardKey mR, KeyboardKey aL, KeyboardKey aR)
+    {
+        // Initialize which animation to use
+        currentAnimation = walkLeft;
+        characterRow = spritesheetRow;
+
+        // Set up initial variables
+        speed = 16 * 4 * 4;
+
+        // Start position
+        position = new Vector2(1300, 250);
+
+        // Set character inputs
+        moveLeft = mL;
+        moveRight = mR;
+        atkLeft = aL;
+        atkRight = aR;
+    }
 
     public void Update()
     {
-        int sprite = 0;
+        // Update time used to play animation
+        timeElapsedSinceLastFrame += Time.DeltaTime;
+        // used to know if we update animation frame
+        bool hasMoved = false;
+        bool hasAttacked = false;
 
-        //Graphics.DrawSubset(spritesheet, 600, 447, 255, 127, 45, 53);
+        // Move Left
+        if (Input.IsKeyboardKeyDown(moveLeft) )
+        {
+            currentAnimation = walkLeft;
+            position.X -= speed * Time.DeltaTime;
+            hasMoved = true;
+        }
+
+        // Move Right
+        if (Input.IsKeyboardKeyDown(moveRight) )
+        {
+            currentAnimation = walkRight;
+            position.X += speed * Time.DeltaTime;
+            hasMoved = true;
+        }
         
+        // Attack Left
+        if (Input.IsKeyboardKeyDown(atkLeft))
+        {
+            currentAnimation = attackLeft;
+            position.X += 0 * Time.DeltaTime;
+            hasAttacked = true;
+        }
+
+
+        // Attack Right
+        if (Input.IsKeyboardKeyDown(atkRight))
+        {
+            currentAnimation = attackRight;
+            position.X += 0 * Time.DeltaTime;
+            hasAttacked = true;
+        }
+
+        // If moving, run the animation
+        if (hasMoved == true & hasAttacked == false)
+        {
+            if (timeElapsedSinceLastFrame >= secondsPerFrame)
+            {
+                // Move frame index forward and wrap it around
+                currentFrame += 1;
+                currentFrame %= currentAnimation.Length;
+                // Reset time since last update
+                timeElapsedSinceLastFrame = 0;
+            }
+        }
+        // If attacking, run the animation
+        else if (hasMoved == false & hasAttacked == true)
+        {
+            if (timeElapsedSinceLastFrame >= secondsPerFrame)
+            {
+                // Move frame index forward and wrap it around
+                currentFrame += 1;
+                currentFrame %= currentAnimation.Length;
+                // Reset time since last update
+                timeElapsedSinceLastFrame = 0;
+            }
+        }
+
+        else if (hasMoved == true & hasAttacked == true)
+        {
+            currentFrame = 0;
+        }
+        else // hasMoved == false
+        {
+            // Reset to resting frame for animation
+           
+            currentFrame = 0;
+        }
+
+        // Select which frames to use from the spritesheet
+        int spriteFrame = currentAnimation[currentFrame];
+        int subsetX = spriteFrame * width;
+        int subsetY = characterRow * height;
+        Vector2 subsetOrigin = new Vector2(subsetX, subsetY);
+        Vector2 subsetSize = new Vector2(width, height);
+
+        Graphics.Scale = 4;
+        Graphics.DrawSubset(spritesheet, position, subsetOrigin, subsetSize);
+
     }
+
+
 
 }

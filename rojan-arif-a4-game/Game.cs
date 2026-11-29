@@ -15,12 +15,14 @@ namespace MohawkGame2D
         /// </summary>
         Texture2D stage = Graphics.LoadTexture("../../../../assets/graphics/stage.png");
         Slime slime = new Slime();
+        Link link = new Link();
         public void Setup()
         {
             Window.SetTitle("Link the Slime Killer");
             Window.SetSize(1600, 900);
 
             slime.Setup();
+            link.Setup(0, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.A, KeyboardKey.D);
 
         }
 
@@ -36,6 +38,7 @@ namespace MohawkGame2D
 
             Graphics.Scale = 2;
             slime.Update();
+            link.Update();
             
         }
     }
