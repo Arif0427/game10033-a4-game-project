@@ -11,58 +11,28 @@ public class Slime
 
     public void Setup()
     {
-        position = Random.Vector2(1200, 500);
-        
-
-
+        position = Random.Vector2(1200, 400); //Max X to give Link a safe area to start, Max Y to ensure minimun slime jump height
     }
 
     public void Update()
     {
         // GRAVITY
-        // This defines the direction to "pull" objects in
+        // This pulls the slime to the ground to simulate jumping
         Vector2 gravity = new Vector2(0, 9.81f);
-        // Each frame, add proportion of gravity to velocity of eye
         velocity += gravity * Time.DeltaTime;
-        // Add velocity to position each frame
         position += velocity;
 
-        // CONSTRAIN TO SCREEN
-        bool isCollidingTop = (position.Y) < 0;
+        // Contrain jumping to above the bridge
         bool isCollidingBottom = (position.Y) > 500;
-        bool isCollidingLeft = (position.X) < 0;
-        bool isCollidingRight = (position.X) > Window.Width;
 
-        // VERTICAL
-        // BOTTOM
         if (isCollidingBottom == true)
         {
-            // Reposition to be touching bottom edge
+            // Reposition to be touching bridge
             position.Y = 500;
             // Invert velocity on Y axis
             velocity.Y = -velocity.Y;
         }
-        // TOP
-        if (isCollidingTop == true)
-        {
-            position.Y = 0;
-            velocity.Y = -velocity.Y;
-        }
-
-        // HORIZONTAL
-        // LEFT
-        if (isCollidingLeft == true)
-        {
-            position.X = 0;
-            velocity.X = -velocity.X;
-        }
-        // RIGHT
-        if (isCollidingRight == true)
-        {
-            position.X = Window.Width;
-            velocity.X = -velocity.X;
-        }
-
+       
         Graphics.Draw(sprite, position);
 
     }
