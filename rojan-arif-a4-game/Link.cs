@@ -77,7 +77,7 @@ public class Link
         }
 
         // Move Right
-        if (Input.IsKeyboardKeyDown(moveRight) )
+        else if (Input.IsKeyboardKeyDown(moveRight) )
         {
             currentAnimation = walkRight;
             position.X += speed * Time.DeltaTime;
@@ -94,7 +94,7 @@ public class Link
 
 
         // Attack Right
-        if (Input.IsKeyboardKeyDown(atkRight))
+        else if (Input.IsKeyboardKeyDown(atkRight))
         {
             currentAnimation = attackRight;
             position.X += 0 * Time.DeltaTime;
@@ -130,6 +130,7 @@ public class Link
         {
             currentFrame = 1;
         }
+        
         else // hasMoved == false
         {
             // Reset to resting frame for animation
@@ -158,13 +159,14 @@ public class Link
             Draw.Circle(position + hitboxPosL, hitboxRadius);
         }
 
-        if (Input.IsKeyboardKeyDown(atkRight))
+        else if (Input.IsKeyboardKeyDown(atkRight))
         {
             Draw.Circle(position + hitboxPosR, hitboxRadius);
         }
-        
+
 
         //Hurtbox
+        Draw.SetFillColor(0, 255, 0, 70);
 
     }
 
