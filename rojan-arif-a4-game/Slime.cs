@@ -18,7 +18,7 @@ public class Slime
     {
         position = Random.Vector2(1200, 400); //Max X to give Link a safe area to start, Max Y to ensure minimun slime jump height
         hitboxRadius = 50;
-        hitboxPos = new Vector2(64, 64);
+        hitboxPos = new Vector2(64, 64); //position hitbox in relation to scaled graphic
     }
 
     public void Update()
@@ -43,7 +43,6 @@ public class Slime
         Graphics.Draw(sprite, position);
 
         //Hitbox
-        
         Draw.SetLineColor(255, 0, 0, 125);
         Draw.SetFillColor(255, 0, 0, 70);
         Draw.Circle(position + hitboxPos, hitboxRadius);

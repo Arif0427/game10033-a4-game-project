@@ -12,6 +12,11 @@ public class Link
     int characterRow;
     float speed;
     float timeElapsedSinceLastFrame;
+    float hitboxRadius;
+    Vector2 hitboxPosL;
+    Vector2 hitboxPosR;
+
+
 
     // Character inputs
     KeyboardKey moveLeft;
@@ -38,6 +43,10 @@ public class Link
 
         // Set up initial variables
         speed = 16 * 4 * 4;
+        hitboxRadius = 50;
+        hitboxPosL = new Vector2(50, 220); //position hitbox in relation to scaled graphic
+        hitboxPosR = new Vector2(462, 220); //position hitbox in relation to scaled graphic
+
 
         // Start position
         position = new Vector2(1300, 250);
@@ -47,6 +56,8 @@ public class Link
         moveRight = mR;
         atkLeft = aL;
         atkRight = aR;
+
+
     }
 
     public void Update()
@@ -117,7 +128,7 @@ public class Link
 
         else if (hasMoved == true & hasAttacked == true)
         {
-            currentFrame = 0;
+            currentFrame = 1;
         }
         else // hasMoved == false
         {
@@ -135,6 +146,25 @@ public class Link
 
         Graphics.Scale = 4;
         Graphics.DrawSubset(spritesheet, position, subsetOrigin, subsetSize);
+
+        
+
+        //Hitboxes
+        Draw.SetLineColor(255, 0, 0, 125);
+        Draw.SetFillColor(255, 0, 0, 70);
+        
+        if (Input.IsKeyboardKeyDown(atkLeft))
+        {
+            Draw.Circle(position + hitboxPosL, hitboxRadius);
+        }
+
+        if (Input.IsKeyboardKeyDown(atkRight))
+        {
+            Draw.Circle(position + hitboxPosR, hitboxRadius);
+        }
+        
+
+        //Hurtbox
 
     }
 
