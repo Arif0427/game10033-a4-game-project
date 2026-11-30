@@ -17,8 +17,9 @@ namespace MohawkGame2D
         
         Slime[] slimes = new Slime[8];
         Link link = new Link();
-        
+
         //Hitbox stuff
+        bool isLinkdead;
 
         public void Setup()
         {
@@ -32,6 +33,7 @@ namespace MohawkGame2D
             }
 
             link.Setup(0, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.A, KeyboardKey.D);
+            isLinkdead = false;
 
         }
 
@@ -54,9 +56,11 @@ namespace MohawkGame2D
             {
                 slimes[i].Update();
 
+
             }
 
             link.Update();
+            if (link)
 
 
             
