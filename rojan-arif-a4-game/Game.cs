@@ -60,7 +60,13 @@ namespace MohawkGame2D
             }
 
             link.Update();
-            if (link)
+
+           // if (isLinkdead)
+            //{
+                //Draw.(string "You Lose", 800, 600);
+            //}
+            
+
 
 
             
