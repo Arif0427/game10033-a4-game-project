@@ -53,9 +53,12 @@ namespace MohawkGame2D
             for (int i = 0; i < slimes.Length; i++)
             {
                 slimes[i].Update();
+
             }
 
             link.Update();
+
+
             
         }
     }

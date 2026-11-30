@@ -13,10 +13,11 @@ public class Link
     float speed;
     float timeElapsedSinceLastFrame;
     float hitboxRadius;
+    float hurtboxRadius;
+
     Vector2 hitboxPosL;
     Vector2 hitboxPosR;
-
-
+    Vector2 hurtboxPos;
 
     // Character inputs
     KeyboardKey moveLeft;
@@ -46,7 +47,8 @@ public class Link
         hitboxRadius = 50;
         hitboxPosL = new Vector2(50, 220); //position hitbox in relation to scaled graphic
         hitboxPosR = new Vector2(462, 220); //position hitbox in relation to scaled graphic
-
+        hurtboxRadius = 35;
+        hurtboxPos = new Vector2(256, 200);
 
         // Start position
         position = new Vector2(1300, 250);
@@ -166,7 +168,9 @@ public class Link
 
 
         //Hurtbox
+        Draw.SetLineColor(0, 255, 0, 125);
         Draw.SetFillColor(0, 255, 0, 70);
+        Draw.Circle(position + hurtboxPos, hurtboxRadius);
 
     }
 
