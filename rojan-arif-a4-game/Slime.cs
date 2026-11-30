@@ -8,10 +8,17 @@ public class Slime
     Texture2D sprite = Graphics.LoadTexture("../../../../assets/graphics/slime.png");
     Vector2 position;
     Vector2 velocity;
+    float hitboxRadius;
+    Vector2 hitboxPos;
+    
+    
+
 
     public void Setup()
     {
         position = Random.Vector2(1200, 400); //Max X to give Link a safe area to start, Max Y to ensure minimun slime jump height
+        hitboxRadius = 50;
+        hitboxPos = new Vector2(64, 64);
     }
 
     public void Update()
@@ -34,6 +41,12 @@ public class Slime
         }
        
         Graphics.Draw(sprite, position);
+
+        //Hitbox
+        
+        Draw.SetLineColor(255, 0, 0, 125);
+        Draw.SetFillColor(255, 0, 0, 70);
+        Draw.Circle(position + hitboxPos, hitboxRadius);
 
     }
 

@@ -14,14 +14,23 @@ namespace MohawkGame2D
         ///     Setup runs once before the game loop begins.
         /// </summary>
         Texture2D stage = Graphics.LoadTexture("../../../../assets/graphics/stage.png");
-        Slime slime = new Slime();
+        
+        Slime[] slimes = new Slime[8];
         Link link = new Link();
+        
+        //Hitbox stuff
+
         public void Setup()
         {
             Window.SetTitle("Link the Slime Killer");
             Window.SetSize(1600, 900);
 
-            slime.Setup();
+            for (int i = 0; i < slimes.Length; i += 1)
+            {
+                slimes[i] = new Slime();
+                slimes[i].Setup();
+            }
+
             link.Setup(0, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.A, KeyboardKey.D);
 
         }
@@ -37,7 +46,15 @@ namespace MohawkGame2D
             Graphics.Draw(stage, 0, 0);
 
             Graphics.Scale = 2;
-            slime.Update();
+
+            
+
+            // Render Slimes
+            for (int i = 0; i < slimes.Length; i++)
+            {
+                slimes[i].Update();
+            }
+
             link.Update();
             
         }
