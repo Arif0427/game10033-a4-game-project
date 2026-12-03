@@ -6,14 +6,12 @@ namespace MohawkGame2D;
 public class Slime
 {
     Texture2D sprite = Graphics.LoadTexture("../../../../assets/graphics/slime.png");
-    Vector2 position;
+    public Vector2 position;
     Vector2 velocity;
-    float hitboxRadius;
-    Vector2 hitboxPos;
-    
-    
-
-
+    public Vector2 hitboxPos; //in relation to the graphic origin position
+    public float hitboxRadius;
+    public int slimeHealth = 1;
+    public bool slimeAlive;
     public void Setup()
     {
         position = Random.Vector2(1200, 400); //Max X to give Link a safe area to start, Max Y to ensure minimun slime jump height
@@ -39,7 +37,8 @@ public class Slime
             // Invert velocity on Y axis
             velocity.Y = -velocity.Y;
         }
-       
+
+
         Graphics.Draw(sprite, position);
 
         //Hitbox

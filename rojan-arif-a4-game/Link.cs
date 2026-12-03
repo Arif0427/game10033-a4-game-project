@@ -6,18 +6,17 @@ namespace MohawkGame2D;
 public class Link
 {
     Texture2D spritesheet = Graphics.LoadTexture("../../../../assets/graphics/link.png");
-    Vector2 position;
+    public Vector2 position;
     int currentFrame;
-    int[] currentAnimation;
+    public int[] currentAnimation;
     int characterRow;
     float speed;
     float timeElapsedSinceLastFrame;
-    float hitboxRadius;
-    float hurtboxRadius;
-
-    Vector2 hitboxPosL;
-    Vector2 hitboxPosR;
-    Vector2 hurtboxPos;
+    public float hitboxRadius;
+    public float hurtboxRadius;
+    public Vector2 hitboxPosL;
+    public Vector2 hitboxPosR;
+    public Vector2 hurtboxPos;
 
     // Character inputs
     KeyboardKey moveLeft;
@@ -26,10 +25,10 @@ public class Link
     KeyboardKey atkRight;
 
     // Frame counts
-    int[] walkLeft = [10, 11, 12, 13, 14, 15];
-    int[] walkRight = [1, 2, 3, 4, 5, 6];
-    int[] attackLeft = [16, 17];
-    int[] attackRight = [7, 8];
+    public int[] walkLeft = [10, 11, 12, 13, 14, 15];
+    public int[] walkRight = [1, 2, 3, 4, 5, 6];
+    public int[] attackLeft = [16, 17];
+    public int[] attackRight = [7, 8];
 
     // Size
     const int width = 128;
@@ -58,7 +57,6 @@ public class Link
         moveRight = mR;
         atkLeft = aL;
         atkRight = aR;
-
 
     }
 
@@ -130,7 +128,7 @@ public class Link
 
         else if (hasMoved == true & hasAttacked == true)
         {
-            currentFrame = 1;
+            currentFrame = 1; //gives slideing animationS
         }
         
         else // hasMoved == false
@@ -139,6 +137,9 @@ public class Link
            
             currentFrame = 0;
         }
+
+        //
+        currentFrame %= currentAnimation.Length;
 
         // Select which frames to use from the spritesheet
         int spriteFrame = currentAnimation[currentFrame];
@@ -173,7 +174,5 @@ public class Link
         Draw.Circle(position + hurtboxPos, hurtboxRadius);
 
     }
-
-
 
 }
