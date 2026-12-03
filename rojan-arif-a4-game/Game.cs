@@ -15,7 +15,7 @@ namespace MohawkGame2D
         ///     Setup runs once before the game loop begins.
         /// </summary>
         Texture2D stage = Graphics.LoadTexture("../../../../assets/graphics/stage.png");
-        Slime[] slimes = new Slime[5];
+        Slime[] slimes = new Slime[100];
         Link link = new Link();
         int totalSlimes;
         int linkHealth;

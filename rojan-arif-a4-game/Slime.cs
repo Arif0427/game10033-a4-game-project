@@ -43,10 +43,10 @@ public class Slime
 
         Graphics.Draw(sprite, position);
 
-        //Hitbox
-        Draw.SetLineColor(255, 0, 0, 125);
-        Draw.SetFillColor(255, 0, 0, 70);
-        Draw.Circle(position + hitboxPos, hitboxRadius);
+        ////Hitbox
+        //Draw.SetLineColor(255, 0, 0, 125);
+        //Draw.SetFillColor(255, 0, 0, 70);
+        //Draw.Circle(position + hitboxPos, hitboxRadius);
 
     }
 

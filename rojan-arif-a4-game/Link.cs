@@ -153,25 +153,25 @@ public class Link
 
         
 
-        //Hitboxes
-        Draw.SetLineColor(255, 0, 0, 125);
-        Draw.SetFillColor(255, 0, 0, 70);
+        ////Hitboxes
+        //Draw.SetLineColor(255, 0, 0, 125);
+        //Draw.SetFillColor(255, 0, 0, 70);
         
-        if (Input.IsKeyboardKeyDown(atkLeft))
-        {
-            Draw.Circle(position + hitboxPosL, hitboxRadius);
-        }
+        //if (Input.IsKeyboardKeyDown(atkLeft))
+        //{
+        //    Draw.Circle(position + hitboxPosL, hitboxRadius);
+        //}
 
-        else if (Input.IsKeyboardKeyDown(atkRight))
-        {
-            Draw.Circle(position + hitboxPosR, hitboxRadius);
-        }
+        //else if (Input.IsKeyboardKeyDown(atkRight))
+        //{
+        //    Draw.Circle(position + hitboxPosR, hitboxRadius);
+        //}
 
 
-        //Hurtbox
-        Draw.SetLineColor(0, 255, 0, 125);
-        Draw.SetFillColor(0, 255, 0, 70);
-        Draw.Circle(position + hurtboxPos, hurtboxRadius);
+        ////Hurtbox
+        //Draw.SetLineColor(0, 255, 0, 125);
+        //Draw.SetFillColor(0, 255, 0, 70);
+        //Draw.Circle(position + hurtboxPos, hurtboxRadius);
 
     }
 
