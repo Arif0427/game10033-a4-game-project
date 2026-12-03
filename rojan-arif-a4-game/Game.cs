@@ -18,6 +18,7 @@ namespace MohawkGame2D
         Slime[] slimes = new Slime[5];
         Link link = new Link();
         int totalSlimes;
+        int linkHealth;
 
         //Collision
         public bool Collision(Vector2 pos1, float radius1, Vector2 pos2, float radius2)
@@ -38,10 +39,11 @@ namespace MohawkGame2D
             {
                 slimes[i] = new Slime();
                 slimes[i].Setup();
+                totalSlimes += 1;
             }
 
             link.Setup(0, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.A, KeyboardKey.D);
-
+            linkHealth = 1;
         }
 
         /// <summary>
@@ -60,8 +62,14 @@ namespace MohawkGame2D
             {
 
                 
-
+                //Left attack
                 if (Collision(link.position + link.hitboxPosL, link.hitboxRadius, slimes[i].position + slimes[i].hitboxPos, slimes[i].hitboxRadius) == true & link.attackLeft == link.currentAnimation)
+                {
+                    slimes[i].slimeHealth = 0;
+                }
+
+                //Right attack
+                if (Collision(link.position + link.hitboxPosR, link.hitboxRadius, slimes[i].position + slimes[i].hitboxPos, slimes[i].hitboxRadius) == true & link.attackRight == link.currentAnimation)
                 {
                     slimes[i].slimeHealth = 0;
                 }
@@ -69,15 +77,20 @@ namespace MohawkGame2D
                 if (slimes[i].slimeHealth == 1) 
                 {
                     slimes[i].Update();
-                    totalSlimes += 1;
+                    
+                    //Delete Link if a living slime lands on his head
+                    if (Collision(link.position + link.hurtboxPos, link.hurtboxRadius, slimes[i].position + slimes[i].hitboxPos, slimes[i].hitboxRadius) == true)
+                    {
+                        linkHealth = 0;
+                    }
                 }
+
             }
 
-            link.Update();
-
-            
-
-
+            if (linkHealth == 1)
+            {
+                link.Update();
+            }
 
         }
     }

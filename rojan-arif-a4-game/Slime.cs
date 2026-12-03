@@ -14,13 +14,15 @@ public class Slime
     public bool slimeAlive;
     public void Setup()
     {
-        position = Random.Vector2(1200, 400); //Max X to give Link a safe area to start, Max Y to ensure minimun slime jump height
-        hitboxRadius = 50;
-        hitboxPos = new Vector2(64, 64); //position hitbox in relation to scaled graphic
+        position = Random.Vector2(1200, 450); //Max X to give Link a safe area to start, Max Y to ensure minimun slime jump height
+        
     }
 
     public void Update()
     {
+        hitboxRadius = 50;
+        hitboxPos = new Vector2(64, 64); //position hitbox in relation to scaled graphic
+
         // GRAVITY
         // This pulls the slime to the ground to simulate jumping
         Vector2 gravity = new Vector2(0, 9.81f);
